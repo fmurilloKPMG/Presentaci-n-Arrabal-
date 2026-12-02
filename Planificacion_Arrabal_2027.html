@@ -37,12 +37,19 @@
   }
   body::-webkit-scrollbar{display:none;}
 
+  /* Lienzo fijo de 1600×900: cada diapositiva se diseña a ese tamaño y se
+     escala entera (--s, calculado en JS) para encajar en la pantalla. Así se
+     ve igual en un portátil, un monitor grande o un proyector. */
   .slide{
-    position:relative; min-height:100vh; width:100%;
+    position:relative; height:100vh; height:100dvh; width:100%; overflow:hidden;
     scroll-snap-align:start; scroll-snap-stop:always;
+    background:var(--bg); border-bottom:1px solid var(--hairline);
+  }
+  .stage{
+    position:absolute; left:50%; top:50%; width:1600px; height:900px;
+    margin:-450px 0 0 -800px; transform:scale(var(--s,1)); transform-origin:center center;
     display:flex; flex-direction:column; justify-content:center;
-    padding:7vh 6vw 7vh calc(var(--rail-w) + 6vw); background:var(--bg);
-    border-bottom:1px solid var(--hairline);
+    padding:63px 96px 63px 152px;
   }
   .slide-inner{max-width:1180px; width:100%; margin:0 auto;}
 
@@ -54,7 +61,7 @@
   }
   .eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--kpmg);}
   .slide-title{
-    font:440 clamp(2.3rem,4vw,3.4rem)/1.08 var(--f-display); font-style:normal; letter-spacing:-.01em;
+    font:440 54.4px/1.08 var(--f-display); font-style:normal; letter-spacing:-.01em;
     color:var(--ink); margin:0 0 8px; max-width:18ch;
     opacity:0; transform:translateY(14px); transition:opacity .6s .05s var(--ease), transform .6s .05s var(--ease);
   }
@@ -93,14 +100,14 @@
   }
 
   .brand{
-    position:fixed; right:5vw; top:5vh; z-index:20;
+    position:absolute; right:80px; top:45px; z-index:20;
     display:flex; align-items:baseline; gap:8px;
   }
   .brand .wm{font:800 13px/1 var(--f-body); letter-spacing:.01em; color:var(--kpmg);}
   .brand .role{font:500 11px/1 var(--f-body); color:var(--text-faint);}
 
   /* ── Portada ── */
-  .cover{align-items:flex-start; justify-content:space-between;}
+  .cover .stage{align-items:flex-start; justify-content:space-between;}
   .cover-top{
     display:flex; align-items:center; justify-content:space-between; width:100%;
     padding-bottom:22px; border-bottom:1px solid var(--hairline);
@@ -110,17 +117,17 @@
   .kpmg-wordmark{font:800 22px/1 var(--f-body); letter-spacing:.01em; color:var(--kpmg);}
   .cover-tag{font:500 11px/1 var(--f-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--text-faint);}
 
-  .cover-body{padding-top:8vh;}
+  .cover-body{padding-top:72px;}
   .cover-logo{
     margin:0 0 22px; opacity:0; transform:translateY(20px);
     transition:opacity .7s .1s var(--ease), transform .7s .1s var(--ease);
   }
   .slide.in .cover-logo{opacity:1; transform:translateY(0);}
   .cover-logo svg{
-    display:block; width:clamp(260px, 27vw, 400px); height:auto;
+    display:block; width:400px; height:auto;
   }
   .cover-body .cover-sub{
-    font:500 clamp(1.3rem,2.2vw,1.7rem)/1.2 var(--f-body); color:var(--kpmg); margin:0 0 0; letter-spacing:-.005em;
+    font:500 27.2px/1.2 var(--f-body); color:var(--kpmg); margin:0 0 0; letter-spacing:-.005em;
     opacity:0; transform:translateY(16px); transition:opacity .6s .18s var(--ease), transform .6s .18s var(--ease);
   }
   .slide.in .cover-body .cover-sub{opacity:1; transform:translateY(0);}
@@ -160,7 +167,7 @@
   }
   .row-tip{
     position:absolute; left:-4px; top:calc(100% + 14px);
-    width:min(440px, 58vw); background:var(--ink); color:#fff; border-radius:12px; padding:16px 20px;
+    width:440px; background:var(--ink); color:#fff; border-radius:12px; padding:16px 20px;
     font:400 13.5px/1.6 var(--f-body); text-align:left; z-index:40;
     opacity:0; visibility:hidden; transform:translateY(-10px) scale(.94); transform-origin:top left; pointer-events:none;
     box-shadow:0 18px 38px rgba(12,35,60,.34);
@@ -226,7 +233,7 @@
   }
   .next-count{display:flex; align-items:baseline; gap:14px;}
   .next-num{
-    font:440 clamp(3.2rem,6.4vw,5.2rem)/1 var(--f-display); color:var(--violet);
+    font:440 83.2px/1 var(--f-display); color:var(--violet);
     font-variant-numeric:tabular-nums; letter-spacing:-.02em;
   }
   .next-unit{font:600 11.5px/1 var(--f-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--text-faint);}
@@ -234,7 +241,7 @@
 
   .next-quote{
     position:relative; margin:0 0 20px; padding:2px 0 2px 22px;
-    font:400 clamp(1rem,1.3vw,1.15rem)/1.55 var(--f-display); font-style:italic; color:var(--ink);
+    font:400 18.4px/1.55 var(--f-display); font-style:italic; color:var(--ink);
   }
   .next-quote::before{
     content:''; position:absolute; left:0; top:0; bottom:0; width:3px; border-radius:2px;
@@ -498,7 +505,7 @@
   /* ── Camino de adopción (ADKAR) ── */
   .slide-pmo .slide-sub{max-width:none; width:100%;}
   .slide-pmo .foot-note{max-width:none; white-space:nowrap;}
-  .adkar{position:relative; margin-top:6vh;}
+  .adkar{position:relative; margin-top:54px;}
   .adkar-line{
     position:absolute; top:34px; left:34px; right:34px; height:3px; border-radius:2px;
     background:linear-gradient(90deg, var(--green) 0%, var(--green) 20%, var(--amber) 38%, var(--amber) 64%, var(--hairline-strong) 82%, var(--hairline-strong) 100%);
@@ -537,27 +544,6 @@
   .adkar-node.next .adkar-badge{background:var(--surface-2); color:var(--text-low);}
   .adkar-text{font:400 12px/1.45 var(--f-body); color:var(--text-mid); max-width:16ch;}
 
-  @media (max-width:820px){
-    .slide{padding:9vh 6vw;}
-    .meta-row{flex-wrap:wrap; gap:24px 40px;}
-    .status-table{font-size:13px;}
-    .desc-cell, .name-cell{max-width:none;}
-    .comment-row{grid-template-columns:1fr; gap:10px;}
-    .rail, .brand{display:none;}
-    .adkar-line{display:none;}
-    .adkar-row{flex-direction:column; align-items:stretch; gap:22px;}
-    .adkar-node{width:100%; flex-direction:row; text-align:left; gap:14px;}
-    .adkar-circle{margin-bottom:0; flex:none;}
-    .slide-pmo .foot-note{white-space:normal;}
-    .next-grid{grid-template-columns:1fr; gap:32px;}
-    .next-item{grid-template-columns:70px 1fr; gap:12px;}
-    .next-area{grid-column:2; margin-top:4px;}
-  }
-  @media print{
-    body{overflow:visible;}
-    .slide{min-height:auto; height:100vh; page-break-after:always; scroll-snap-align:none; padding-left:6vw;}
-    .rail, .brand{display:none;}
-  }
 
   /* ═════ Comité diciembre: componentes nuevos ═════ */
   .slide-sub.tight{margin-bottom:26px;}
@@ -624,7 +610,7 @@
   /* ── Iniciativas y horas 2027 ── */
   .hrs-grid{display:grid; grid-template-columns:minmax(300px,.8fr) 1.45fr; gap:60px; align-items:start;}
   .bolsa-k{font:500 10.5px/1 var(--f-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--text-faint); margin:0 0 10px;}
-  .bolsa-num{display:flex; align-items:baseline; gap:10px; font:440 clamp(3rem,5.4vw,4.4rem)/1 var(--f-display); color:var(--kpmg); letter-spacing:-.02em; font-variant-numeric:tabular-nums;}
+  .bolsa-num{display:flex; align-items:baseline; gap:10px; font:440 70.4px/1 var(--f-display); color:var(--kpmg); letter-spacing:-.02em; font-variant-numeric:tabular-nums;}
   .bolsa-num small{font:600 12px/1 var(--f-mono); letter-spacing:.12em; color:var(--text-faint);}
   .bolsa-lead{font:400 14.5px/1.55 var(--f-body); color:var(--text-mid); margin:12px 0 30px;}
   .bolsa-lead strong{color:var(--ink); font-weight:600;}
@@ -678,7 +664,7 @@
   /* ── Matriz de priorización ── */
   .mx-wrap{display:grid; grid-template-columns:1.55fr minmax(260px,.7fr); gap:52px; align-items:center;}
   .mx-plot{position:relative; padding:0 0 34px 34px;}
-  .mx{position:relative; height:min(50vh,430px); border-left:1.5px solid var(--kpmg); border-bottom:1.5px solid var(--kpmg);}
+  .mx{position:relative; height:430px; border-left:1.5px solid var(--kpmg); border-bottom:1.5px solid var(--kpmg);}
   .mx-q{position:absolute; width:50%; height:50%;}
   .mx-q b{position:absolute; font:600 10px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--text-low);}
   .mx-q.tl{left:0; top:0; background:var(--kpmg-tint);} .mx-q.tl b{left:12px; top:12px; color:var(--kpmg);}
@@ -750,21 +736,10 @@
   .road-item em{font:600 11px/1 var(--f-mono); font-style:normal; color:var(--text-mid); white-space:nowrap;}
 
 
-  @media (max-width:820px){
-    .plan{grid-template-columns:120px repeat(20,minmax(0,1fr));}
-    .plan-bar{font-size:0;}
-    .plan-foot{flex-direction:column; align-items:flex-start;}
-    .hrs-grid, .mx-wrap, .road{grid-template-columns:1fr; gap:36px;}
-    .road-col::after{display:none;}
-    .hrs-head, .hrs-row, .hrs-total{grid-template-columns:58px 1fr 80px;}
-    .hrs-row .rb, .hrs-head span:nth-child(3){display:none;}
-    .hrs-total .lbl{grid-column:1 / 3;}
-  }
 </style>
 </head>
 <body>
 
-<div class="brand"><span class="wm">KPMG</span><span class="role">· PMO</span></div>
 <nav class="rail" id="rail" aria-label="Navegación de diapositivas">
   <div class="rail-line"></div>
   <button class="rail-item" data-i="0"><span class="rail-num">00</span><span class="rail-dot"></span></button>
@@ -776,8 +751,9 @@
 </nav>
 
 <!-- ═══ 0 · PORTADA ═══ -->
-<section class="slide cover" data-slide>
-  <div class="slide-inner" style="display:flex; flex-direction:column; min-height:64vh;">
+<section class="slide cover" data-slide><div class="stage">
+  <div class="brand"><span class="wm">KPMG</span><span class="role">· PMO</span></div>
+  <div class="slide-inner" style="display:flex; flex-direction:column; min-height:576px;">
     <div class="cover-top">
       <span class="kpmg-wordmark">KPMG</span>
       <span class="cover-tag">Proyecto Arrabal · PMO</span>
@@ -810,10 +786,11 @@
       <div><dt>Fecha</dt><dd>Diciembre 2026</dd></div>
     </dl>
   </div>
-</section>
+</div></section>
 
 <!-- ═══ 1 · SITUACIÓN ACTUAL ═══ -->
-<section class="slide" data-slide>
+<section class="slide" data-slide><div class="stage">
+  <div class="brand"><span class="wm">KPMG</span><span class="role">· PMO</span></div>
   <div class="slide-inner">
     <p class="eyebrow">01 · Situación actual</p>
     <h2 class="slide-title slide-title-wide">Planning de diciembre <span class="title-year">2026</span></h2>
@@ -879,10 +856,11 @@
       </div>
     </div>
   </div>
-</section>
+</div></section>
 
 <!-- ═══ 2 · INICIATIVAS Y HORAS 2027 ═══ -->
-<section class="slide" data-slide>
+<section class="slide" data-slide><div class="stage">
+  <div class="brand"><span class="wm">KPMG</span><span class="role">· PMO</span></div>
   <div class="slide-inner">
     <p class="eyebrow">02 · Próximo ciclo</p>
     <h2 class="slide-title slide-title-wide">Iniciativas y horas <span class="title-year">2027</span></h2>
@@ -926,10 +904,11 @@
       </div>
     </div>
   </div>
-</section>
+</div></section>
 
 <!-- ═══ 3 · MATRIZ DE PRIORIZACIÓN ═══ -->
-<section class="slide" data-slide>
+<section class="slide" data-slide><div class="stage">
+  <div class="brand"><span class="wm">KPMG</span><span class="role">· PMO</span></div>
   <div class="slide-inner">
     <p class="eyebrow">03 · Priorización</p>
     <h2 class="slide-title">Matriz de priorización</h2>
@@ -963,10 +942,11 @@
     </div>
     <p class="foot-note reveal r3">REP12 no se posiciona: no se ejecuta como iniciativa independiente. Esfuerzo total estimado, sin RPT02: 580–700 h.</p>
   </div>
-</section>
+</div></section>
 
 <!-- ═══ 4 · HOJA DE RUTA 2027 ═══ -->
-<section class="slide" data-slide>
+<section class="slide" data-slide><div class="stage">
+  <div class="brand"><span class="wm">KPMG</span><span class="role">· PMO</span></div>
   <div class="slide-inner">
     <p class="eyebrow">04 · Hoja de ruta</p>
     <h2 class="slide-title slide-title-wide">Cómo arrancamos <span class="title-year">2027</span></h2>
@@ -1008,10 +988,17 @@
     </div>
     <p class="foot-note reveal r3">RPT02 (400–450 h) queda fuera de la bolsa y se decide aparte.</p>
   </div>
-</section>
+</div></section>
 
 <script>
 (function(){
+  function encajar(){
+    var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    document.documentElement.style.setProperty('--s', s);
+  }
+  encajar();
+  window.addEventListener('resize', encajar);
+
   var slides = Array.prototype.slice.call(document.querySelectorAll('[data-slide]'));
   var railItems = Array.prototype.slice.call(document.querySelectorAll('.rail-item'));
   var railLabel = document.getElementById('railLabel');
