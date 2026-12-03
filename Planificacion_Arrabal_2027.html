@@ -223,6 +223,97 @@
   .hint-tip::after{content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--ink);}
   .hint:hover .hint-tip, .hint:focus-visible .hint-tip{opacity:1; transform:translateX(-50%) translateY(0) scale(1); pointer-events:auto;}
 
+  /* ── Estado de las iniciativas: recorrido por fases ── */
+  .st-inner{max-width:1330px;}
+  .st-table{width:100%; border-collapse:collapse; position:relative; z-index:10; table-layout:fixed;}
+  .st-table thead th{
+    text-align:left; vertical-align:bottom; font:500 10.5px/1.25 var(--f-mono); letter-spacing:.1em; text-transform:uppercase;
+    color:var(--text-faint); padding:0 18px 12px 0; border-bottom:1px solid var(--hairline-strong); font-weight:500;
+  }
+  .st-table tbody tr{border-bottom:1px solid var(--hairline);}
+  .st-table tbody tr:last-child{border-bottom:1px solid var(--hairline-strong);}
+  .st-table tbody td{padding:7px 18px 7px 0; vertical-align:middle;}
+  .st-table tr.sep td{border-top:1px solid var(--hairline-strong);}
+  .st-table .name-cell{font:600 13.5px/1.3 var(--f-body); max-width:none;}
+  .st-table .code-cell{font-size:14.5px;}
+  .st-table tr.cerrado .code-cell{color:var(--green);}
+  .st-table tr.cerrado .code-trigger{border-bottom-color:rgba(14,122,79,.4);}
+  .st-next{font:500 13px/1.4 var(--f-body); color:var(--text-mid);}
+  .st-next b{font-weight:600; color:var(--ink);}
+
+  /* Cabecera del recorrido: diciembre marcado sobre comprobación y correcciones */
+  .st-head{display:grid; grid-template-columns:repeat(5,1fr); row-gap:9px; text-align:center;}
+  .st-head span{padding:0 4px;}
+  .st-head .now{color:var(--kpmg); font-weight:600;}
+  .st-head .dic{
+    grid-row:1; grid-column:3 / 5; position:relative; padding-bottom:7px;
+    font:700 10px/1 var(--f-mono); letter-spacing:.14em; color:var(--kpmg-bright);
+  }
+  .st-head .dic::after{content:''; position:absolute; left:14%; right:14%; bottom:0; height:6px; border:1.5px solid var(--kpmg-bright); border-bottom:none; border-radius:3px 3px 0 0;}
+  .st-head > span:not(.dic){grid-row:2;}
+
+  /* Fases de cada fila */
+  .st-steps{display:grid; grid-template-columns:repeat(5,1fr); align-items:start;}
+  .st-step{position:relative; height:34px; display:flex; flex-direction:column; align-items:center;}
+  .st-step::before, .st-step::after{content:''; position:absolute; top:8px; height:2px; background:var(--hairline-strong);}
+  .st-step::before{left:0; right:50%;}
+  .st-step::after{left:50%; right:0;}
+  .st-step:first-child::before, .st-step:last-child::after{display:none;}
+  .st-step.done::before, .st-step.done::after, .st-step.cur::before{background:var(--green-vivid);}
+  .st-step.na::before, .st-step.na::after, .st-step.sb::after{background:none; border-top:2px dotted var(--hairline-strong); height:0;}
+  .st-dot{
+    position:relative; z-index:1; width:18px; height:18px; border-radius:50%; box-sizing:border-box;
+    display:flex; align-items:center; justify-content:center; font:700 10px/1 var(--f-body); color:#fff;
+    opacity:0; transform:scale(.4); transition:opacity .4s var(--ease), transform .45s cubic-bezier(.34,1.56,.64,1);
+    transition-delay:calc(var(--d,0s) + .35s);
+  }
+  .slide.in .st-dot{opacity:1; transform:scale(1);}
+  .st-step.done .st-dot{background:var(--green); }
+  .st-step.done .st-dot::before{content:'✓';}
+  .st-step.cur .st-dot{background:var(--kpmg-bright); box-shadow:0 0 0 5px rgba(30,73,226,.16);}
+  .st-step.cur .st-dot::before{content:''; width:6px; height:6px; border-radius:50%; background:#fff;}
+  .st-step.next .st-dot{background:#fff; border:2px solid rgba(0,51,141,.45);}
+  .st-step.form .st-dot{background:#fff; border:2px solid var(--ink);}
+  .st-step.sb .st-dot{border:1.5px dashed rgba(106,120,144,.8); background:repeating-linear-gradient(135deg, rgba(106,120,144,.35) 0 3px, rgba(106,120,144,.08) 3px 6px);}
+  .st-step.na .st-dot{width:6px; height:6px; margin-top:6px; background:var(--hairline-strong);}
+  .st-step em{line-height:1 !important;
+    margin-top:6px; white-space:nowrap; font:600 10.5px/1 var(--f-mono); font-style:normal; color:var(--text-low);
+  }
+  .st-step.cur em{color:var(--kpmg-bright);}
+  .st-step.form em{color:var(--ink);}
+  .st-step.done em{color:var(--green);}
+
+  /* Filas sin fases: entregadas, transversales y formaciones */
+  .st-line{position:relative; height:34px; display:flex; align-items:flex-start;}
+  .st-line::before{content:''; position:absolute; left:10%; right:10%; top:8px; height:2px; background:var(--green-vivid); opacity:.55;}
+  .st-line.trans::before{background:none; border-top:2px dashed rgba(0,51,141,.35); height:0; opacity:1;}
+  .st-line span{
+    position:relative; margin:0 auto; background:var(--bg); padding:0 10px;
+    font:600 10.5px/18px var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--green);
+  }
+  .st-line.trans span{color:var(--kpmg); font-style:italic; text-transform:none; letter-spacing:0; font-weight:500;}
+  .st-form{display:flex; justify-content:center; gap:10px; height:34px; align-items:center;}
+  .st-form span{
+    padding:0 12px; height:20px; border-radius:10px; white-space:nowrap;
+    font:600 11px/20px var(--f-body);
+  }
+  .st-form .ok{background:linear-gradient(90deg,#0C233C,#2A4468); color:#fff; box-shadow:0 2px 8px rgba(12,35,60,.22);}
+  .st-form .x{background:#fff; color:var(--ink); border:1.5px dashed rgba(12,35,60,.55); line-height:17px;}
+
+  .tag.cierre{background:var(--kpmg-tint); color:var(--kpmg); border-color:rgba(0,51,141,.22);}
+  .tag.cierre::before{background:var(--kpmg-bright);}
+  .tag.formacion{background:#fff; color:var(--ink); border-color:rgba(12,35,60,.4);}
+  .tag.formacion::before{background:var(--ink);}
+  .st-table .tag{padding:6px 10px; font-size:10.5px;}
+
+  .st-foot{display:flex; align-items:center; gap:26px; margin-top:16px; font:400 12px/1 var(--f-body); color:var(--text-low);}
+  .st-foot i{display:inline-flex; align-items:center; gap:8px; font-style:normal;}
+  .st-foot .st-dot{opacity:1; transform:none; width:13px; height:13px; font-size:8px;}
+  .st-foot .st-step{height:auto; display:inline-flex;}
+  .st-foot .st-step::before, .st-foot .st-step::after{display:none;}
+  .st-foot .st-step.cur .st-dot{box-shadow:0 0 0 3px rgba(30,73,226,.16);}
+  .st-foot .st-step.cur .st-dot::before{width:4px; height:4px;}
+
   /* ── Próximo ciclo 2027 ── */
   .next-grid{display:grid; grid-template-columns:minmax(260px,.8fr) 1.2fr; gap:60px; align-items:start; margin-top:10px;}
 
@@ -586,6 +677,18 @@
   .plan-bar.done{background:linear-gradient(90deg,var(--green),var(--green-vivid)); color:#fff; box-shadow:0 2px 8px rgba(20,168,104,.25);}
   .plan-bar.now{background:linear-gradient(90deg,var(--kpmg),var(--kpmg-bright)); color:#fff; box-shadow:0 3px 12px rgba(0,51,141,.3);}
   .plan-bar.next{background:var(--kpmg-tint); color:var(--kpmg); border:1px dashed rgba(0,51,141,.42);}
+  .plan-bar.form{justify-content:center; background:linear-gradient(90deg,#0C233C,#2A4468); color:#fff; box-shadow:0 2px 8px rgba(12,35,60,.22);}
+  .plan-bar.cont{border-right:none; border-radius:12px 0 0 12px;
+    -webkit-mask-image:linear-gradient(90deg,#000 82%,transparent); mask-image:linear-gradient(90deg,#000 82%,transparent);}
+  .plan-note{
+    grid-row:var(--r); align-self:end; justify-self:end; margin-bottom:6px; z-index:4; white-space:nowrap;
+    font:600 10.5px/1 var(--f-mono); font-style:italic;
+    text-shadow:0 0 2px #fff, 0 0 2px #fff, 0 0 4px #fff;
+    opacity:0; transition:opacity .5s var(--ease) 1.1s;
+  }
+  .slide.in .plan-note{opacity:1;}
+  .plan-note.ink{color:var(--ink);}
+  .plan-note.sb{color:var(--text-mid);}
   .plan-ms{
     --d:0s; grid-row:var(--r); align-self:start; justify-self:end; margin:15px -7px 0 0;
     width:14px; height:14px; position:relative; z-index:4;
@@ -604,7 +707,7 @@
   .plan-foot .legend{margin-top:0; gap:20px;}
   .lg-done{background:linear-gradient(90deg,var(--green),var(--green-vivid));}
   .lg-now{background:linear-gradient(90deg,var(--kpmg),var(--kpmg-bright));}
-  .lg-next{background:var(--kpmg-tint); border:1px dashed rgba(0,51,141,.42); height:9px !important;}
+  .lg-next{background:var(--kpmg-tint); border:1.5px dashed rgba(0,51,141,.62); height:9px !important;}
   .lg-ms{width:9px; height:9px; background:var(--kpmg); transform:rotate(45deg); border-radius:1px; display:inline-block;}
 
   /* ── Iniciativas y horas 2027 ── */
@@ -702,6 +805,93 @@
   }
   .mx-chip .dev-tag{position:absolute; top:-9px; right:-8px; margin:0; background:var(--violet); color:#fff; box-shadow:0 2px 6px rgba(109,32,119,.3);}
 
+  /* ── Calendario overview (mismo lenguaje que el del comité anterior) ── */
+  .stage.ov-stage{padding-top:42px; padding-bottom:42px;}
+  .ov-inner{max-width:none;}
+  .ov{position:relative;}
+  .ov-axis{position:relative; height:38px; margin-left:140px; border-bottom:1px solid var(--hairline);}
+  .ov-axis span{position:absolute; top:0; transform:translateX(-50%); white-space:nowrap; font:500 11.5px/1 var(--f-mono); letter-spacing:.1em; color:var(--text-faint);}
+  .ov-axis span.dec{color:var(--kpmg); font-weight:600;}
+  .ov-axis span.nav{font-size:9.5px; letter-spacing:.08em; color:var(--text-faint); opacity:.8;}
+  .ov-axis i.hito{color:var(--kpmg); font-weight:700;}
+  .ov-axis i{position:absolute; top:22px; transform:translateX(-50%); font:500 10px/1 var(--f-mono); font-style:normal; color:var(--text-faint);}
+  .ov-body{position:relative; z-index:0;}
+  .ov-row{
+    --d:0s; display:grid; grid-template-columns:120px 1fr; gap:20px; align-items:center; padding:7px 0;
+    border-bottom:1px solid var(--hairline); position:relative;
+    opacity:0; transform:translateY(10px);
+    transition:opacity .5s var(--ease), transform .5s var(--ease); transition-delay:calc(var(--d) + .1s);
+  }
+  .slide.in .ov-row{opacity:1; transform:translateY(0);}
+  .ov-row:hover, .ov-row:focus-within{z-index:30;}
+  .ov-row:last-child{border-bottom:1px solid var(--hairline-strong);}
+  .ov-row.activo{background:linear-gradient(90deg, rgba(0,51,141,.05), rgba(0,51,141,0) 58%); box-shadow:inset 2px 0 0 var(--kpmg); padding-left:12px; margin-left:-12px;}
+  .ov-code{font:700 16px/1.2 var(--f-mono); color:var(--kpmg);}
+  .ov-row.cerrado .ov-code{color:var(--green);}
+  .ov-track{position:relative; height:40px;}
+  .ov-track > i{position:absolute; top:-7px; bottom:-7px; width:1px; background:var(--hairline); font-style:normal;}
+  .ov-dec{position:absolute; top:-7px; bottom:-7px; background:rgba(0,51,141,.035); z-index:0;}
+  .ov-nav{position:absolute; top:-7px; bottom:-7px; z-index:0; background:repeating-linear-gradient(135deg, rgba(12,35,60,.06) 0 4px, rgba(12,35,60,0) 4px 8px);}
+  .ov-track > b{position:absolute; top:-7px; bottom:-7px; width:0; border-left:1px dashed rgba(0,51,141,.14); z-index:0;}
+  .seg{
+    position:absolute; top:11px; height:15px; border-radius:8px; z-index:2;
+    clip-path:inset(0 100% 0 0); transition:clip-path 1s cubic-bezier(.22,1,.36,1); transition-delay:calc(var(--d) + .3s);
+  }
+  .slide.in .seg{clip-path:inset(0 0 0 0);}
+  .seg.done{top:13px; height:11px; border-radius:6px; background:linear-gradient(90deg,var(--green),var(--green-vivid)); box-shadow:0 2px 8px rgba(20,168,104,.25);}
+  .seg.now{background:linear-gradient(90deg,var(--kpmg),var(--kpmg-bright)); box-shadow:0 3px 10px rgba(0,51,141,.3);}
+  .seg.plan{background:var(--kpmg-tint); border:1.5px dashed rgba(0,51,141,.62); display:flex; align-items:center; padding:0 10px; overflow:hidden; white-space:nowrap; font:600 10px/1 var(--f-mono); color:var(--kpmg);}
+  .seg.approx{background:rgba(154,103,0,.08); border:1.5px dashed var(--amber);}
+  .seg.form, .seg.formx{
+    top:9px; height:19px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center; overflow:hidden; white-space:nowrap;
+    font:600 10.5px/1 var(--f-body); letter-spacing:.01em;
+  }
+  .seg.form{background:linear-gradient(90deg,#0C233C,#2A4468); color:#fff; box-shadow:0 2px 8px rgba(12,35,60,.22);}
+  .seg.formx{background:#fff; border:1.5px dashed rgba(12,35,60,.55); color:var(--ink);}
+  .ov-row.grp .ov-code{font:600 15px/1.2 var(--f-body); color:var(--ink);}
+  .seg.standby{
+    border:1.5px dashed rgba(106,120,144,.75);
+    background:repeating-linear-gradient(135deg, rgba(106,120,144,.32) 0 5px, rgba(106,120,144,.10) 5px 10px);
+  }
+  .seg.open{border-radius:6px 0 0 6px; background:linear-gradient(90deg, var(--kpmg) 0%, rgba(0,51,141,.5) 32%, rgba(0,51,141,0) 100%);}
+  .ov-track .cal-bar-trans{top:12px;}
+  .ov-lbl{
+    position:absolute; top:30px; white-space:nowrap; z-index:3;
+    font:500 11px/1 var(--f-mono); color:var(--text-low); text-shadow:0 0 2px #fff, 0 0 2px #fff, 0 0 4px #fff, 0 0 4px #fff;
+    opacity:0; transition:opacity .5s var(--ease); transition-delay:calc(var(--d) + .9s);
+  }
+  .slide.in .ov-lbl{opacity:1;}
+  .ov-lbl.ok{color:var(--green); font-weight:600;}
+  .ov-lbl.amb{color:var(--amber); font-style:italic;}
+  .ov-lbl.blue{color:var(--kpmg); font-weight:600;}
+  .ov-lbl.soft{font-style:italic; color:var(--text-low);}
+  .ov-lbl.ink{color:var(--ink); font-weight:600;}
+  .ov-lbl.sb{font-style:italic; font-weight:600; color:var(--text-mid);}
+  .ov-ms{
+    position:absolute; top:12px; width:13px; height:13px; margin-left:-6.5px; z-index:6; cursor:pointer;
+    opacity:0; transform:scale(.3);
+    transition:opacity .4s var(--ease), transform .45s cubic-bezier(.34,1.56,.64,1); transition-delay:calc(var(--d) + 1.1s);
+  }
+  .slide.in .ov-ms{opacity:1; transform:scale(1);}
+  .ov-ms::before{content:''; position:absolute; inset:0; transform:rotate(45deg); background:var(--kpmg); border:2px solid var(--bg); border-radius:2px; box-shadow:0 0 0 1px var(--kpmg);}
+  .ov-ms.done::before{background:var(--green); box-shadow:0 0 0 1px var(--green);}
+  .ov-ms .cal-seg-tip{top:calc(100% + 10px);}
+  .ov-ms:hover .cal-seg-tip, .ov-ms:focus-visible .cal-seg-tip{opacity:1; transform:translateX(-50%) translateY(0) scale(1);}
+  .ov-today{position:absolute; top:0; bottom:0; width:1.5px; margin-left:-.75px; background:rgba(30,73,226,.55); z-index:-1; pointer-events:none;}
+  .ov-today span{
+    position:absolute; top:calc(100% + 5px); left:50%; transform:translateX(-50%); white-space:nowrap;
+    font:700 10.5px/1 var(--f-mono); letter-spacing:.08em; color:#fff; background:var(--kpmg-bright); padding:4px 9px; border-radius:4px;
+  }
+  .ov-foot{margin-top:34px; padding-top:16px; border-top:1px solid var(--hairline);}
+  .ov-foot .plan-keys{gap:30px;}
+  .ov-foot .plan-keys dd{white-space:nowrap; font-size:13.5px;}
+  .ov-foot .legend{margin-top:14px; gap:26px;}
+  .lg-approx{background:rgba(154,103,0,.08); border:1.5px dashed var(--amber); height:9px !important;}
+  .lg-form{background:linear-gradient(90deg,#0C233C,#2A4468); height:9px !important;}
+  .lg-formx{background:#fff; border:1.5px dashed rgba(12,35,60,.55); height:9px !important;}
+  .lg-sb{background:repeating-linear-gradient(135deg, rgba(106,120,144,.4) 0 3px, rgba(106,120,144,.1) 3px 6px); border:1.5px dashed rgba(106,120,144,.75); height:9px !important;}
+
   /* ── Hoja de ruta 2027 ── */
   .road{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; align-items:stretch;}
   .road-col{
@@ -753,6 +943,8 @@
   <button class="rail-item" data-i="2"><span class="rail-num">02</span><span class="rail-dot"></span></button>
   <button class="rail-item" data-i="3"><span class="rail-num">03</span><span class="rail-dot"></span></button>
   <button class="rail-item" data-i="4"><span class="rail-num">04</span><span class="rail-dot"></span></button>
+  <button class="rail-item" data-i="5"><span class="rail-num">05</span><span class="rail-dot"></span></button>
+  <button class="rail-item" data-i="6"><span class="rail-num">06</span><span class="rail-dot"></span></button>
   <span class="rail-label" id="railLabel">PORTADA</span>
 </nav>
 
@@ -794,70 +986,397 @@
   </div>
 </div></section>
 
-<!-- ═══ 1 · SITUACIÓN ACTUAL ═══ -->
+<!-- ═══ 1 · ESTADO ═══ -->
+<section class="slide" data-slide><div class="stage">
+  <div class="brand"><span class="wm">KPMG</span><span class="role">· PMO</span></div>
+  <div class="slide-inner st-inner">
+    <p class="eyebrow">01 · Estado</p>
+    <h2 class="slide-title slide-title-wide">Estado de las iniciativas</h2>
+    <p class="slide-sub tight">RPR03, RPR04 y RG10 tienen la construcción terminada: diciembre es la recta final de comprobación y correcciones, y después llegan las formaciones.</p>
+
+    <table class="st-table reveal r1">
+      <colgroup><col style="width:128px"><col style="width:262px"><col><col style="width:150px"><col style="width:262px"></colgroup>
+      <thead>
+        <tr><th>Código</th><th>Iniciativa</th>
+          <th><div class="st-head"><span class="dic">Diciembre</span><span>Funcional</span><span>Construcción</span><span class="now">Comprobación</span><span class="now">Correcciones y cierre</span><span>Formación</span></div></th>
+          <th>Estado</th><th>Próximo paso</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="code-cell"><span class="code-trigger" tabindex="0">RPR03
+            <div class="row-tip">Construcción terminada y comprobación completada: el documento se envió el 1 de diciembre. <strong>Durante diciembre se cierran las correcciones</strong> y la formación será en enero.</div>
+          </span></td>
+          <td class="name-cell">Recopilación automática de nuevos proyectos</td>
+          <td><div class="st-steps"><div class="st-step done" style="--d:0.00s"><span class="st-dot"></span></div><div class="st-step done" style="--d:0.08s"><span class="st-dot"></span></div><div class="st-step done" style="--d:0.16s"><span class="st-dot"></span><em>1 dic</em></div><div class="st-step cur" style="--d:0.24s"><span class="st-dot"></span><em>diciembre</em></div><div class="st-step form" style="--d:0.32s"><span class="st-dot"></span><em>enero</em></div></div></td>
+          <td><span class="tag cierre">En cierre</span></td>
+          <td class="st-next">Formación en <b>enero</b></td>
+        </tr>
+        <tr>
+          <td class="code-cell"><span class="code-trigger" tabindex="0">RPR04
+            <div class="row-tip">Construcción terminada. La comprobación se cierra con el envío del 4 de diciembre y durante el mes se cierran las correcciones. <strong>Formación prioritaria del 14 al 18 de diciembre.</strong></div>
+          </span></td>
+          <td class="name-cell">Overview económico y administrativo</td>
+          <td><div class="st-steps"><div class="st-step done" style="--d:0.00s"><span class="st-dot"></span></div><div class="st-step done" style="--d:0.08s"><span class="st-dot"></span></div><div class="st-step cur" style="--d:0.16s"><span class="st-dot"></span><em>envío 4 dic</em></div><div class="st-step next" style="--d:0.24s"><span class="st-dot"></span><em>diciembre</em></div><div class="st-step form" style="--d:0.32s"><span class="st-dot"></span><em>14–18 dic</em></div></div></td>
+          <td><span class="tag cierre">En cierre</span></td>
+          <td class="st-next">Envío el 4 y formación <b>14–18 dic</b></td>
+        </tr>
+        <tr>
+          <td class="code-cell"><span class="code-trigger" tabindex="0">RG10
+            <div class="row-tip">Construcción terminada. Igual que RPR04: envío el 4 de diciembre y correcciones durante el mes. <strong>Formación en enero.</strong></div>
+          </span></td>
+          <td class="name-cell">Optimización y documentación del CRM</td>
+          <td><div class="st-steps"><div class="st-step done" style="--d:0.00s"><span class="st-dot"></span></div><div class="st-step done" style="--d:0.08s"><span class="st-dot"></span></div><div class="st-step cur" style="--d:0.16s"><span class="st-dot"></span><em>envío 4 dic</em></div><div class="st-step next" style="--d:0.24s"><span class="st-dot"></span><em>diciembre</em></div><div class="st-step form" style="--d:0.32s"><span class="st-dot"></span><em>enero</em></div></div></td>
+          <td><span class="tag cierre">En cierre</span></td>
+          <td class="st-next">Envío el 4 y formación en <b>enero</b></td>
+        </tr>
+        <tr>
+          <td class="code-cell"><span class="code-trigger" tabindex="0">REP08
+            <div class="row-tip">Funcional cerrado y enviado el 3 de diciembre. <strong>El desarrollo queda en stand-by, preparado para arrancar en enero</strong>; la duración se definirá al confirmar el inicio.</div>
+          </span></td>
+          <td class="name-cell">Automatización para el seguimiento de usuarios</td>
+          <td><div class="st-steps"><div class="st-step done" style="--d:0.00s"><span class="st-dot"></span><em>3 dic</em></div><div class="st-step sb" style="--d:0.08s"><span class="st-dot"></span><em>stand-by</em></div><div class="st-step na" style="--d:0.16s"><span class="st-dot"></span></div><div class="st-step na" style="--d:0.24s"><span class="st-dot"></span></div><div class="st-step na" style="--d:0.32s"><span class="st-dot"></span></div></div></td>
+          <td><span class="tag pendiente">Stand-by</span></td>
+          <td class="st-next">Desarrollo preparado para <b>enero</b></td>
+        </tr>
+        <tr>
+          <td class="code-cell"><span class="code-trigger" tabindex="0">Formaciones
+            <div class="row-tip">Sesiones con los usuarios de Arrabal de cada iniciativa entregada. <strong>RPR04 del 14 al 18 de diciembre</strong>; RG10 y RPR03 en enero, con fechas por cerrar.</div>
+          </span></td>
+          <td class="name-cell">Formaciones a usuarios</td>
+          <td><div class="st-form"><span class="ok">RPR04 · 14–18 dic</span><span class="x">RG10 · RPR03 · enero</span></div></td>
+          <td><span class="tag formacion">Planificada</span></td>
+          <td class="st-next">Primera sesión el <b>14 dic</b></td>
+        </tr>
+        <tr class="cerrado sep">
+          <td class="code-cell"><span class="code-trigger" tabindex="0">REP07
+            <div class="row-tip"><strong>Finalizada desde junio de 2026.</strong> Documento funcional validado y automatizaciones desarrolladas y en ejecución.</div>
+          </span></td>
+          <td class="name-cell">Automatización de herramientas de Excel</td>
+          <td><div class="st-line"><span>Entregada · junio</span></div></td>
+          <td><span class="tag cerrada">Finalizada</span></td>
+          <td class="st-next">En ejecución</td>
+        </tr>
+        <tr class="cerrado">
+          <td class="code-cell"><span class="code-trigger" tabindex="0">REP06
+            <div class="row-tip">Se cambió el alcance, de acuerdo con Arrabal en comité, por el <strong>mapa de sistemas actual</strong>: da la foto de su ecosistema y sirve de base para las futuras integraciones.</div>
+          </span></td>
+          <td class="name-cell">Mapa de sistemas</td>
+          <td><div class="st-line"><span>Entregada · junio</span></div></td>
+          <td><span class="tag cerrada">Finalizada</span></td>
+          <td class="st-next">Mapa de sistemas entregado</td>
+        </tr>
+        <tr class="cerrado">
+          <td class="code-cell"><span class="code-trigger" tabindex="0">REC05
+            <div class="row-tip row-tip-up">Análisis de selección y asesoramiento entregados, con <strong>4 proveedores finalistas.</strong> <em>Por nuestra parte, finalizada: la decisión de cuál implantar es de Arrabal.</em></div>
+          </span></td>
+          <td class="name-cell">Centralización del sistema contable</td>
+          <td><div class="st-line"><span>Entregada · septiembre</span></div></td>
+          <td><span class="tag cerrada">Finalizada</span></td>
+          <td class="st-next">Decisión de Arrabal entre <b>4 finalistas</b></td>
+        </tr>
+        <tr class="sep">
+          <td class="code-cell"><span class="code-trigger" tabindex="0">REP12
+            <div class="row-tip row-tip-up">Se ejecuta a lo largo de todo el proyecto, en paralelo a las demás iniciativas: se identifican y registran las integraciones necesarias con el CRM a medida que surgen.</div>
+          </span></td>
+          <td class="name-cell">Integración de softwares de gestión con el CRM</td>
+          <td><div class="st-line trans"><span>A lo largo de todo el proyecto</span></div></td>
+          <td><span class="tag transversal">Transversal</span></td>
+          <td class="st-next">Continua</td>
+        </tr>
+        <tr>
+          <td class="code-cell"><span class="code-trigger" tabindex="0">PMO
+            <div class="row-tip row-tip-up">Se ejecuta a lo largo de todo el proyecto: gestión del cambio, coordinación entre áreas y seguimiento de todas las iniciativas.</div>
+          </span></td>
+          <td class="name-cell">Dirección y gestión del cambio del proyecto</td>
+          <td><div class="st-line trans"><span>A lo largo de todo el proyecto</span></div></td>
+          <td><span class="tag transversal">Transversal</span></td>
+          <td class="st-next">Continua</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="st-foot reveal r2">
+      <i><span class="st-step done"><span class="st-dot"></span></span>Completado</i>
+      <i><span class="st-step cur"><span class="st-dot"></span></span>En curso</i>
+      <i><span class="st-step next"><span class="st-dot"></span></span>Siguiente</i>
+      <i><span class="st-step form"><span class="st-dot"></span></span>Formación planificada</i>
+      <i><span class="st-step sb"><span class="st-dot"></span></span>Stand-by</i>
+    </div>
+  </div>
+</div></section>
+
+<!-- ═══ 2 · CALENDARIO (overview) ═══ -->
+<section class="slide" data-slide><div class="stage ov-stage">
+  <div class="brand"><span class="wm">KPMG</span><span class="role">· PMO</span></div>
+  <div class="slide-inner ov-inner">
+    <p class="eyebrow">02 · Calendario</p>
+    <h2 class="slide-title slide-title-wide">Calendario de iniciativas</h2>
+    <p class="slide-sub tight">Todo lo hecho desde febrero y lo que viene en enero, con diciembre ampliado. Pasa el cursor sobre barras y rombos para ver el detalle.</p>
+
+    <div class="ov reveal r1">
+      <div class="ov-axis" id="ovAxis"></div>
+      <div class="ov-body" id="ovRows"></div>
+    </div>
+
+    <div class="ov-foot reveal r2">
+      <dl class="plan-keys">
+        <div><dt>1 dic</dt><dd>RPR03 comprobada</dd></div>
+        <div><dt>3 dic</dt><dd>Funcional REP08 enviado</dd></div>
+        <div><dt>4 dic</dt><dd>Envío RPR04 y RG10</dd></div>
+        <div><dt>Diciembre</dt><dd>Correcciones RPR03 · RPR04 · RG10</dd></div>
+        <div><dt>14–18 dic</dt><dd>Formación RPR04 (prioritaria)</dd></div>
+        <div><dt>Enero</dt><dd>Formación RG10 · RPR03 · REP08 en stand-by</dd></div>
+      </dl>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-swatch lg-done"></span>Finalizado</div>
+        <div class="legend-item"><span class="legend-swatch lg-now"></span>En curso</div>
+        <div class="legend-item"><span class="legend-swatch lg-next"></span>Planificado</div>
+        <div class="legend-item"><span class="legend-swatch lg-form"></span>Formación</div>
+        <div class="legend-item"><span class="legend-swatch lg-formx"></span>Formación · fechas por cerrar</div>
+        <div class="legend-item"><span class="legend-swatch lg-sb"></span>Stand-by</div>
+        <div class="legend-item"><span class="legend-trans"></span>Transversal</div>
+        <div class="legend-item"><span class="lg-ms"></span>Hito</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<script>
+(function(){
+  function D(y, m, d){ return new Date(y, m - 1, d); }
+  function finDia(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); }
+
+  // Eje por tramos: cada mes pesa 1; del 1 al 18 de diciembre pesa 6,5 (detalle),
+  // las fiestas de Navidad 1 (sin actividad) y enero 3
+  var tramos = [[D(2026,1,24), D(2026,2,1), .27]];
+  for(var m = 2; m <= 11; m++) tramos.push([D(2026,m,1), D(2026,m+1,1), 1]);
+  tramos.push([D(2026,12,1), D(2026,12,19), 6.5]);
+  tramos.push([D(2026,12,19), D(2027,1,1), 1]);
+  tramos.push([D(2027,1,1), D(2027,2,1), 3]);
+  var W = tramos.reduce(function(a, t){ return a + t[2]; }, 0);
+  function pct(d){
+    var acc = 0;
+    for(var i = 0; i < tramos.length; i++){
+      var t = tramos[i];
+      if(d < t[1] || i === tramos.length - 1){
+        var f = Math.max(0, Math.min(1, (d - t[0]) / (t[1] - t[0])));
+        return (acc + t[2] * f) / W * 100;
+      }
+      acc += t[2];
+    }
+    return 100;
+  }
+
+  var ETQ = ['FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DICIEMBRE · DETALLE','NAVIDAD','ENE 2027'];
+  var axis = document.getElementById('ovAxis');
+  tramos.slice(1).forEach(function(t, i){
+    var sp = document.createElement('span');
+    sp.textContent = ETQ[i];
+    if(i === 10) sp.className = 'dec';
+    if(i === 11) sp.className = 'nav';
+    sp.style.left = ((pct(t[0]) + pct(new Date(t[1] - 1))) / 2) + '%';
+    axis.appendChild(sp);
+  });
+  // Marcas en los días de los hitos (inicio de cada día)
+  var DIAS = [1, 4, 14, 18];
+  DIAS.forEach(function(dia){
+    var it = document.createElement('i');
+    it.className = 'hito';
+    it.textContent = dia;
+    it.style.left = pct(new Date(2026, 11, dia, 12)) + '%';
+    axis.appendChild(it);
+  });
+
+  // tipo: done | now | plan | form | formx | standby | trans · fechas inclusivas
+  var filas = [
+    {cod:'RPR03', est:'activo', segs:[
+      {t:'done', a:D(2026,3,2),  b:D(2026,6,26), lbl:'Funcional ✓', cls:'ok', tit:'Funcional', tip:'Documento funcional definido y validado.'},
+      {t:'done', a:D(2026,7,14), b:D(2026,10,9), lbl:'Construcción ✓', cls:'ok', tit:'Construcción', tip:'Desarrollo terminado.'},
+      {t:'done', a:D(2026,11,23), b:D(2026,12,1), lbl:'Comprobación ✓', cls:'ok', tit:'Comprobación', tip:'Completada; documento enviado el 1 de diciembre.'},
+      {t:'plan', a:D(2026,12,2), b:D(2026,12,31), txt:'Correcciones y cierre', tit:'Correcciones y cierre', tip:'Ajustes durante todo diciembre hasta dejarla cerrada.'}
+    ], hitos:[{d:D(2026,12,1), ok:true, tit:'Envío del documento', tip:'1 de diciembre: comprobación completada.'}]},
+
+    {cod:'RPR04', est:'activo', segs:[
+      {t:'done', a:D(2026,3,2),  b:D(2026,7,15), lbl:'Funcional ✓', cls:'ok', tit:'Funcional', tip:'Documento funcional definido y validado.'},
+      {t:'done', a:D(2026,7,27), b:D(2026,10,1), lbl:'Construcción ✓', cls:'ok', tit:'Construcción', tip:'Desarrollo terminado.'},
+      {t:'now',  a:D(2026,11,30), b:D(2026,12,4), lbl:'Comprobación', cls:'blue', tit:'Comprobación', tip:'Del 30 de noviembre al 4 de diciembre.'},
+      {t:'plan', a:D(2026,12,5), b:D(2026,12,31), txt:'Correcciones y cierre', tit:'Correcciones y cierre', tip:'Ajustes durante todo diciembre hasta dejarla cerrada.'}
+    ], hitos:[
+      {d:D(2026,12,4), tit:'Envío', tip:'4 de diciembre.'}
+    ]},
+
+    {cod:'RG10', est:'activo', segs:[
+      {t:'done', a:D(2026,2,2),  b:D(2026,6,26), lbl:'Funcional ✓', cls:'ok', tit:'Funcional', tip:'Documento funcional definido y validado.'},
+      {t:'done', a:D(2026,7,15), b:D(2026,10,1), lbl:'Construcción ✓', cls:'ok', tit:'Construcción', tip:'Desarrollo terminado.'},
+      {t:'now',  a:D(2026,11,30), b:D(2026,12,4), lbl:'Comprobación', cls:'blue', tit:'Comprobación', tip:'Del 30 de noviembre al 4 de diciembre.'},
+      {t:'plan', a:D(2026,12,5), b:D(2026,12,31), txt:'Correcciones y cierre', tit:'Correcciones y cierre', tip:'Ajustes durante todo diciembre hasta dejarla cerrada.'}
+    ], hitos:[
+      {d:D(2026,12,4), tit:'Envío', tip:'4 de diciembre.'}
+    ]},
+
+    {cod:'REP08', est:'activo', segs:[
+      {t:'done', a:D(2026,9,1), b:D(2026,12,3), lbl:'Funcional ✓', cls:'ok', tit:'Funcional', tip:'Arrancó en septiembre; enviado el 3 de diciembre.'},
+      {t:'standby', a:D(2027,1,1), b:D(2027,1,31), lbl:'Desarrollo en stand-by', cls:'sb', tit:'Desarrollo en stand-by', tip:'Preparado para arrancar en enero; queda en stand-by hasta confirmar el inicio. Duración por definir.'}
+    ], hitos:[{d:D(2026,12,3), ok:true, tit:'Funcional enviado', tip:'3 de diciembre.'}]},
+
+    {cod:'Formaciones', est:'activo grp', segs:[
+      {t:'form', a:D(2026,12,14), b:D(2026,12,18), txt:'RPR04', lbl:'14–18 dic', cls:'ink', tit:'Formación RPR04 · prioritaria', tip:'Semana del 14 al 18 de diciembre, mientras se cierran las correcciones.'},
+      {t:'formx', a:D(2027,1,1), b:D(2027,1,31), txt:'RG10 · RPR03', lbl:'Enero · fechas por cerrar', cls:'ink', tit:'Formación RG10 y RPR03', tip:'En enero; fechas por cerrar con Arrabal.'}
+    ], hitos:[]},
+
+    {cod:'REP07', est:'cerrado', segs:[{t:'done', a:D(2026,3,2), b:D(2026,6,26), lbl:'Finalizada', cls:'ok', tit:'Finalizada', tip:'Automatizaciones de Excel desarrolladas y en ejecución.'}], hitos:[]},
+    {cod:'REP06', est:'cerrado', segs:[{t:'done', a:D(2026,4,1), b:D(2026,6,26), lbl:'Finalizada', cls:'ok', tit:'Finalizada', tip:'Entregado el mapa de sistemas actual.'}], hitos:[]},
+    {cod:'REC05', est:'cerrado', segs:[{t:'done', a:D(2026,7,1), b:D(2026,9,5), lbl:'Finalizada', cls:'ok', tit:'Finalizada', tip:'Análisis entregado con 4 proveedores finalistas.'}], hitos:[]},
+    {cod:'REP12', est:'activo', segs:[{t:'trans', a:D(2026,2,1), b:D(2027,1,31), lbl:'Transversal · todo el proyecto', cls:'soft', tit:'Transversal', tip:'Integraciones con el CRM a lo largo de todo el proyecto.'}], hitos:[]},
+    {cod:'PMO',   est:'activo', segs:[{t:'trans', a:D(2026,2,1), b:D(2027,1,31), lbl:'Transversal · todo el proyecto', cls:'soft', tit:'Transversal', tip:'Coordinación, gestión del cambio y seguimiento.'}], hitos:[]}
+  ];
+
+  function tip(titulo, texto){
+    var el = document.createElement('div');
+    el.className = 'cal-seg-tip';
+    var st = document.createElement('strong');
+    st.textContent = titulo;
+    el.appendChild(st);
+    el.appendChild(document.createTextNode(texto));
+    return el;
+  }
+
+  var body = document.getElementById('ovRows');
+  var x0Dic = pct(D(2026,12,1)), x1Dic = pct(D(2026,12,19));
+  filas.forEach(function(f, i){
+    var row = document.createElement('div');
+    row.className = 'ov-row ' + f.est;
+    row.style.setProperty('--d', (i * .07) + 's');
+    var code = document.createElement('div');
+    code.className = 'ov-code'; code.textContent = f.cod;
+    row.appendChild(code);
+
+    var tr = document.createElement('div');
+    tr.className = 'ov-track';
+    var dec = document.createElement('div');
+    dec.className = 'ov-dec'; dec.style.left = x0Dic + '%'; dec.style.width = (x1Dic - x0Dic) + '%';
+    tr.appendChild(dec);
+    var nav = document.createElement('div');
+    nav.className = 'ov-nav'; nav.style.left = x1Dic + '%'; nav.style.width = (pct(D(2027,1,1)) - x1Dic) + '%';
+    tr.appendChild(nav);
+    DIAS.slice(1).forEach(function(dia){
+      var ln = document.createElement('b'); ln.style.left = pct(new Date(2026, 11, dia, 12)) + '%'; tr.appendChild(ln);
+    });
+    tramos.slice(1).forEach(function(t){
+      var g = document.createElement('i'); g.style.left = pct(t[0]) + '%'; tr.appendChild(g);
+    });
+
+    f.segs.forEach(function(sg){
+      var a = pct(sg.a), b = pct(finDia(sg.b)), w = b - a;
+      var bar = document.createElement('div');
+      bar.className = sg.t === 'trans' ? 'cal-bar-trans' : 'seg ' + sg.t;
+      bar.style.left = a + '%'; bar.style.width = w + '%';
+      if(sg.txt) bar.textContent = sg.txt;
+      tr.appendChild(bar);
+      var hit = document.createElement('div');
+      hit.className = 'cal-seg'; hit.style.left = a + '%'; hit.style.width = w + '%';
+      hit.appendChild(tip(sg.tit, sg.tip));
+      tr.appendChild(hit);
+      if(sg.lbl){
+        var l = document.createElement('div');
+        l.className = 'ov-lbl ' + (sg.cls || '');
+        l.style.left = a + '%'; l.textContent = sg.lbl;
+        tr.appendChild(l);
+      }
+    });
+
+    f.hitos.forEach(function(h){
+      var ms = document.createElement('div');
+      ms.className = 'ov-ms' + (h.ok ? ' done' : '');
+      ms.tabIndex = 0;
+      ms.setAttribute('aria-label', h.tit + ': ' + h.tip);
+      ms.style.left = pct(new Date(h.d.getFullYear(), h.d.getMonth(), h.d.getDate(), 12)) + '%';
+      ms.appendChild(tip(h.tit, h.tip));
+      tr.appendChild(ms);
+    });
+
+    row.appendChild(tr);
+    body.appendChild(row);
+  });
+
+  // Línea de hoy sobre todas las filas
+  var HOY = D(2026,12,3);
+  var hoy = document.createElement('div');
+  hoy.className = 'ov-today';
+  hoy.style.left = 'calc(140px + (100% - 140px) * ' + (pct(new Date(2026, 11, 3, 12)) / 100) + ')';
+  var hl = document.createElement('span'); hl.textContent = 'HOY · 3 DIC';
+  hoy.appendChild(hl);
+  body.appendChild(hoy);
+})();
+</script>
+
+<!-- ═══ 2 · DETALLE DE DICIEMBRE ═══ -->
 <section class="slide" data-slide><div class="stage">
   <div class="brand"><span class="wm">KPMG</span><span class="role">· PMO</span></div>
   <div class="slide-inner">
-    <p class="eyebrow">01 · Situación actual</p>
+    <p class="eyebrow">03 · Detalle de diciembre</p>
     <h2 class="slide-title slide-title-wide">Planning de diciembre <span class="title-year">2026</span></h2>
-    <p class="slide-sub tight">Comprobación e implantación de las iniciativas en desarrollo hasta las formaciones. RPR03 ya está comprobada; RPR04 y RG10, prioritarias, se envían el 4 de diciembre y quedan listas con las correcciones el 10.</p>
+    <p class="slide-sub tight">RPR03 ya está comprobada, RPR04 y RG10 se envían el 4 y las tres siguen en correcciones hasta su cierre. El funcional de REP08 se envió el 3 de diciembre y la formación de RPR04 va del 14 al 18.</p>
 
-    <div class="plan reveal r1" aria-label="Planning del 23 de noviembre al 18 de diciembre de 2026">
+    <div class="plan reveal r1" style="grid-template-rows:auto auto repeat(5,60px)" aria-label="Planning del 23 de noviembre al 18 de diciembre de 2026">
       <div class="plan-wk" style="grid-column:2 / 7">Semana previa<small>23–27 nov</small></div>
       <div class="plan-wk now" style="grid-column:7 / 12">Semana 1<small>30 nov–4 dic · 5 días</small></div>
       <div class="plan-wk" style="grid-column:12 / 17">Semana 2<small>7–11 dic · 3 laborables</small></div>
       <div class="plan-wk" style="grid-column:17 / 22">Semana 3<small>14–18 dic · 5 días</small></div>
 
       <div class="plan-day" style="grid-column:2">L 23</div><div class="plan-day" style="grid-column:3">M 24</div><div class="plan-day" style="grid-column:4">X 25</div><div class="plan-day" style="grid-column:5">J 26</div><div class="plan-day" style="grid-column:6">V 27</div>
-      <div class="plan-day" style="grid-column:7">L 30</div><div class="plan-day today" style="grid-column:8"><span>M 1</span></div><div class="plan-day" style="grid-column:9">X 2</div><div class="plan-day" style="grid-column:10">J 3</div><div class="plan-day" style="grid-column:11">V 4</div>
+      <div class="plan-day" style="grid-column:7">L 30</div><div class="plan-day" style="grid-column:8">M 1</div><div class="plan-day" style="grid-column:9">X 2</div><div class="plan-day today" style="grid-column:10"><span>J 3</span></div><div class="plan-day" style="grid-column:11">V 4</div>
       <div class="plan-day hol" style="grid-column:12">L 7</div><div class="plan-day hol" style="grid-column:13">M 8</div><div class="plan-day" style="grid-column:14">X 9</div><div class="plan-day" style="grid-column:15">J 10</div><div class="plan-day" style="grid-column:16">V 11</div>
       <div class="plan-day" style="grid-column:17">L 14</div><div class="plan-day" style="grid-column:18">M 15</div><div class="plan-day" style="grid-column:19">X 16</div><div class="plan-day" style="grid-column:20">J 17</div><div class="plan-day" style="grid-column:21">V 18</div>
 
       <div class="plan-sep" style="grid-column:2"></div><div class="plan-sep" style="grid-column:7"></div><div class="plan-sep" style="grid-column:12"></div><div class="plan-sep" style="grid-column:17"></div>
       <div class="plan-line" style="grid-row:3"></div><div class="plan-line" style="grid-row:4"></div><div class="plan-line" style="grid-row:5"></div><div class="plan-line" style="grid-row:6"></div><div class="plan-line" style="grid-row:7; border-bottom-color:var(--hairline-strong)"></div>
       <div class="plan-hol"><span>Puente<br>7 y 8 dic</span></div>
-      <div class="plan-today"></div>
+      <div class="plan-today" style="grid-column:10"></div>
 
       <!-- RPR03 -->
-      <div class="plan-lab" style="grid-row:3"><b>RPR03</b><span>Comprobada; documento enviado el 1 dic.</span></div>
+      <div class="plan-lab" style="grid-row:3"><b>RPR03</b><span>Enviada el 1 dic y correcciones hasta el cierre.</span></div>
       <div class="plan-bar done" style="--r:3; --d:0s; grid-column:2 / 9">Comprobación completada</div>
       <div class="plan-ms done" style="--r:3; --d:0s; grid-column:8"><span>Envío documento · 1 dic</span></div>
+      <div class="plan-bar next cont" style="--r:3; --d:.12s; grid-column:9 / 22">Correcciones y cierre · hasta fin de mes</div>
 
       <!-- RPR04 -->
-      <div class="plan-lab" style="grid-row:4"><b>RPR04</b><span>Prioritaria. Envío el 4 dic; lista con correcciones el 10 dic.</span></div>
+      <div class="plan-lab" style="grid-row:4"><b>RPR04</b><span>Envío el 4 dic y correcciones hasta el cierre.</span></div>
       <div class="plan-bar now" style="--r:4; --d:.08s; grid-column:8 / 12">Comprobación</div>
       <div class="plan-ms" style="--r:4; --d:.08s; grid-column:11"><span>Envío · 4 dic</span></div>
-      <div class="plan-bar next" style="--r:4; --d:.2s; grid-column:14 / 16">Correcciones</div>
-      <div class="plan-ms" style="--r:4; --d:.2s; grid-column:15"><span>Lista · 10 dic</span></div>
+      <div class="plan-bar next cont" style="--r:4; --d:.2s; grid-column:12 / 22">Correcciones y cierre · hasta fin de mes</div>
 
       <!-- RG10 -->
-      <div class="plan-lab" style="grid-row:5"><b>RG10</b><span>Prioritaria. Envío el 4 dic; lista con correcciones el 10 dic.</span></div>
+      <div class="plan-lab" style="grid-row:5"><b>RG10</b><span>Envío el 4 dic y correcciones hasta el cierre.</span></div>
       <div class="plan-bar now" style="--r:5; --d:.16s; grid-column:8 / 12">Comprobación</div>
       <div class="plan-ms" style="--r:5; --d:.16s; grid-column:11"><span>Envío · 4 dic</span></div>
-      <div class="plan-bar next" style="--r:5; --d:.28s; grid-column:14 / 16">Correcciones</div>
-      <div class="plan-ms" style="--r:5; --d:.28s; grid-column:15"><span>Lista · 10 dic</span></div>
+      <div class="plan-bar next cont" style="--r:5; --d:.28s; grid-column:12 / 22">Correcciones y cierre · hasta fin de mes</div>
 
-      <!-- Correcciones -->
-      <div class="plan-lab grp" style="grid-row:6"><b>Correcciones</b><span>Ajustes finales, cerrados antes de las formaciones.</span></div>
-      <div class="plan-bar next" style="--r:6; --d:.24s; grid-column:9 / 17">Correcciones</div>
-      <div class="plan-ms" style="--r:6; --d:.24s; grid-column:16"><span>Cierre · 11 dic</span></div>
+      <!-- REP08 -->
+      <div class="plan-lab" style="grid-row:6"><b>REP08</b><span>Funcional enviado. Desarrollo en stand-by.</span></div>
+      <div class="plan-bar done" style="--r:6; --d:.24s; grid-column:2 / 11">Funcional · desde septiembre</div>
+      <div class="plan-ms done" style="--r:6; --d:.24s; grid-column:10"><span>Funcional enviado · 3 dic</span></div>
+      <div class="plan-note sb" style="--r:6; grid-column:17 / 22">Desarrollo en stand-by · enero →</div>
 
       <!-- Formaciones -->
-      <div class="plan-lab grp" style="grid-row:7"><b>Formaciones</b><span>Sesiones con los usuarios de Arrabal.</span></div>
-      <div class="plan-bar next" style="--r:7; --d:.32s; grid-column:17 / 22">Sesiones de formación · semana del 14 dic</div>
+      <div class="plan-lab grp" style="grid-row:7"><b>Formaciones</b><span>Sesiones con usuarios de Arrabal.</span></div>
+      <div class="plan-bar form" style="--r:7; --d:.32s; grid-column:17 / 22">Formación RPR04 · 14–18 dic</div>
+      <div class="plan-note ink" style="--r:7; grid-column:17 / 22">RG10 · RPR03 en enero →</div>
     </div>
 
-    <div class="plan-foot reveal r2">
+    <div class="plan-foot reveal r2" style="flex-direction:column; align-items:flex-start; gap:14px;">
       <dl class="plan-keys">
-        <div><dt>4 dic</dt><dd>Envío de documentación</dd></div>
-        <div><dt>10 dic</dt><dd>RPR04 y RG10 corregidas</dd></div>
-        <div><dt>11 dic</dt><dd>Cierre de correcciones</dd></div>
-        <div><dt>Semana del 14 dic</dt><dd>Formaciones</dd></div>
+        <div><dt>1 dic</dt><dd>RPR03 comprobada</dd></div>
+        <div><dt>3 dic</dt><dd>Funcional REP08 enviado</dd></div>
+        <div><dt>4 dic</dt><dd>Envío RPR04 y RG10</dd></div>
+        <div><dt>Diciembre</dt><dd>Correcciones RPR03 · RPR04 · RG10</dd></div>
+        <div><dt>14–18 dic</dt><dd>Formación RPR04 (prioritaria)</dd></div>
       </dl>
       <div class="legend">
         <div class="legend-item"><span class="legend-swatch lg-done"></span>Completado</div>
         <div class="legend-item"><span class="legend-swatch lg-now"></span>En curso</div>
         <div class="legend-item"><span class="legend-swatch lg-next"></span>Planificado</div>
+        <div class="legend-item"><span class="legend-swatch lg-form"></span>Formación</div>
         <div class="legend-item"><span class="lg-ms"></span>Hito</div>
       </div>
     </div>
@@ -868,7 +1387,7 @@
 <section class="slide" data-slide><div class="stage">
   <div class="brand"><span class="wm">KPMG</span><span class="role">· PMO</span></div>
   <div class="slide-inner">
-    <p class="eyebrow">02 · Próximo ciclo</p>
+    <p class="eyebrow">04 · Próximo ciclo</p>
     <h2 class="slide-title slide-title-wide">Iniciativas y horas <span class="title-year">2027</span></h2>
     <p class="slide-sub">Seis iniciativas entran en la bolsa de horas pendientes para el año que viene. La estimación actualizada se mueve en una horquilla alrededor de lo disponible; las que requieren desarrollo se pueden aplazar.</p>
 
@@ -916,7 +1435,7 @@
 <section class="slide" data-slide><div class="stage">
   <div class="brand"><span class="wm">KPMG</span><span class="role">· PMO</span></div>
   <div class="slide-inner">
-    <p class="eyebrow">03 · Priorización</p>
+    <p class="eyebrow">05 · Priorización</p>
     <h2 class="slide-title">Matriz de priorización</h2>
     <p class="slide-sub tight">Impacto estimado según aporte de valor y dependencias, frente al esfuerzo en horas.</p>
 
@@ -954,7 +1473,7 @@
 <section class="slide" data-slide><div class="stage">
   <div class="brand"><span class="wm">KPMG</span><span class="role">· PMO</span></div>
   <div class="slide-inner">
-    <p class="eyebrow">04 · Hoja de ruta</p>
+    <p class="eyebrow">06 · Hoja de ruta</p>
     <h2 class="slide-title slide-title-wide">Cómo arrancamos <span class="title-year">2027</span></h2>
     <p class="slide-sub tight">Primero los funcionales y los quick wins. Los desarrollos se pueden aplazar según cómo quede el equipo a partir de enero, sin frenar el diseño.</p>
 
@@ -986,7 +1505,7 @@
         <h3 class="road-title">Desarrollos</h3>
         <p class="road-lead">Entran una vez cerrado su funcional y se pueden aplazar según cómo quede el equipo a partir de enero.</p>
         <ul class="road-list">
-          <li class="road-item"><b>REP08</b><span>Desarrollo del seguimiento de usuarios<small>Funcional cerrado en diciembre de 2026: solo queda el desarrollo</small></span></li>
+          <li class="road-item"><b>REP08</b><span>Desarrollo del seguimiento de usuarios<small>Funcional enviado el 3 dic; desarrollo en stand-by para arrancar en enero</small></span></li>
           <li class="road-item"><b>REP03</b><span>Desarrollo de alertas<small>Tras su funcional</small></span></li>
           <li class="road-item"><b>RG04</b><span>Desarrollo del reporting<small>Tras su funcional</small></span></li>
         </ul>
@@ -1008,7 +1527,7 @@
   var slides = Array.prototype.slice.call(document.querySelectorAll('[data-slide]'));
   var railItems = Array.prototype.slice.call(document.querySelectorAll('.rail-item'));
   var railLabel = document.getElementById('railLabel');
-  var labels = ['PORTADA','01 · ACTUAL','02 · HORAS 2027','03 · PRIORIZACIÓN','04 · HOJA DE RUTA'];
+  var labels = ['PORTADA','01 · ESTADO','02 · CALENDARIO','03 · DICIEMBRE','04 · HORAS 2027','05 · PRIORIZACIÓN','06 · HOJA DE RUTA'];
 
   railItems.forEach(function(btn, i){
     btn.addEventListener('click', function(){ slides[i].scrollIntoView({behavior:'smooth'}); });
